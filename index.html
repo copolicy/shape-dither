@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shape Dither</title>
+<style>
+:root{--bg:#f4f3ef;--ink:#111;--mut:#777;--line:#d9d7d0}
+*{box-sizing:border-box}body{margin:0;font:13px/1.4 ui-sans-serif,system-ui,-apple-system,Helvetica,Arial;background:var(--bg);color:var(--ink);display:flex;height:100vh}
+aside{width:300px;padding:18px;border-right:1px solid var(--line);overflow:auto;background:#fff}
+main{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;padding:24px}
+h1{font-size:15px;margin:0 0 14px;letter-spacing:.02em}
+label{display:block;margin:14px 0 6px;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+input[type=text],input[type=number]{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:4px;font:inherit}
+input[type=range]{width:100%}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+button{padding:8px 10px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:4px;font:inherit;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink)}
+.val{font-variant-numeric:tabular-nums;color:var(--ink);float:right;text-transform:none}
+#msg{margin-top:10px;color:#b33;min-height:1em}
+canvas{background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.08);max-width:100%;max-height:100%;image-rendering:auto}
+.drop{border:1px dashed var(--line);border-radius:4px;padding:10px;text-align:center;color:var(--mut);cursor:pointer;margin-top:8px}
+.drop.on{border-color:var(--ink);color:var(--ink)}
+small{color:var(--mut)}
+</style></head><body>
+<aside>
+<h1>Shape Dither</h1>
+<label>Image URL</label>
+<div class="row"><input id="url" type="text" placeholder="https://…/image.jpg"><button id="load" style="flex:0 0 auto">Load</button></div>
+<div class="drop" id="drop">or drop / click to upload a file<input id="file" type="file" accept="image/*" hidden></div>
+<label>Width (grid units) <span class="val" id="wv"></span></label>
+<input id="w" type="range" min="8" max="240" value="64">
+<label>Contrast <span class="val" id="cv"></span></label>
+<input id="c" type="range" min="-100" max="100" value="0">
+<label>Brightness <span class="val" id="bv"></span></label>
+<input id="b" type="range" min="-100" max="100" value="0">
+<label>Export width (px)</label>
+<input id="ex" type="number" min="100" max="12000" value="2400">
+<div class="row" style="margin-top:14px"><button id="png">Export PNG</button><button id="svg" class="ghost">Export SVG</button></div>
+<label>Variation seed <span class="val" id="sv"></span></label>
+<div class="row"><input id="seed" type="range" min="1" max="999" value="7"><button id="rnd" class="ghost" style="flex:0 0 auto">↻</button></div>
+<div id="msg"></div>
+<p><small>Squares fill the darkest cells, large triangles mid-tones, small triangles light tones, white stays empty. Error-diffusion dither, then each triangle is rotated so filled edges touch their neighbours as little as possible.</small></p>
+</aside>
+<main><canvas id="out"></canvas></main>
+<script src="dither.js"></script>
+</body></html>
