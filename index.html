@@ -34,10 +34,9 @@ small{color:var(--mut)}
 <label>Export width (px)</label>
 <input id="ex" type="number" min="100" max="12000" value="2400">
 <div class="row" style="margin-top:14px"><button id="png">Export PNG</button><button id="svg" class="ghost">Export SVG</button></div>
-<label>Variation seed <span class="val" id="sv"></span></label>
-<div class="row"><input id="seed" type="range" min="1" max="999" value="7"><button id="rnd" class="ghost" style="flex:0 0 auto">↻</button></div>
+<label style="text-transform:none;letter-spacing:0;font-size:13px;color:#111;margin-top:18px"><input id="min" type="checkbox" checked> Minimize edges touching</label>
 <div id="msg"></div>
-<p><small>Squares fill the darkest cells, large triangles mid-tones, small triangles light tones, white stays empty. Error-diffusion dither, then each triangle is rotated so filled edges touch their neighbours as little as possible.</small></p>
+<p><small>Squares fill the darkest cells, large triangles mid-tones, small triangles light tones, white stays empty. Error-diffusion dither, then each triangle is rotated so filled edges touch their neighbours as little as possible (or randomly, with the toggle off).</small></p>
 </aside>
 <main><canvas id="out"></canvas></main>
 <script src="dither.js"></script>

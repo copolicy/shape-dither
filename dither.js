@@ -60,6 +60,7 @@ function orient(W,H,s,seed){
     if(m&8&&x>0&&s[y*W+x-1])c+=0.1; if(m&2&&x<W-1&&s[y*W+x+1])c+=0.1;
     return c;
   };
+  if(!$('min').checked)return o;
   for(let it=0;it<4;it++){
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x,sh=s[p]; if(sh===0||sh===3)continue;
       let best=o[p],bc=contact(x,y,sh,o[p])+r()*0.01;
@@ -76,8 +77,8 @@ function polys(sh,oo){ // unit-cell polygons
 }
 function run(){
   if(!img)return;
-  $('wv').textContent=$('w').value;$('cv').textContent=$('c').value;$('bv').textContent=$('b').value;$('sv').textContent=$('seed').value;
-  const smp=sample(), s=dither(smp), o=orient(smp.W,smp.H,s,+$('seed').value);
+  $('wv').textContent=$('w').value;$('cv').textContent=$('c').value;$('bv').textContent=$('b').value;
+  const smp=sample(), s=dither(smp), o=orient(smp.W,smp.H,s,7);
   grid={W:smp.W,H:smp.H,s,o};
   const maxW=Math.min(1400,window.innerWidth-360), maxH=window.innerHeight-48;
   const cell=Math.max(2,Math.floor(Math.min(maxW/smp.W,maxH/smp.H)));
@@ -103,10 +104,9 @@ function exportSVG(){if(!grid)return;const px=+$('ex').value||2400,cell=px/grid.
   dl(new Blob([svg],{type:'image/svg+xml'}),'shape-dither.svg');}
 function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
 
-['w','c','b','seed'].forEach(id=>$(id).addEventListener('input',run));
+['w','c','b','min'].forEach(id=>$(id).addEventListener('input',run));
 $('load').onclick=()=>loadURL($('url').value.trim());
 $('url').addEventListener('keydown',e=>{if(e.key==='Enter')loadURL($('url').value.trim())});
-$('rnd').onclick=()=>{$('seed').value=1+Math.floor(Math.random()*999);run()};
 $('png').onclick=exportPNG;$('svg').onclick=exportSVG;
 const dr=$('drop');dr.onclick=()=>$('file').click();$('file').onchange=e=>e.target.files[0]&&loadFile(e.target.files[0]);
 dr.ondragover=e=>{e.preventDefault();dr.classList.add('on')};dr.ondragleave=()=>dr.classList.remove('on');
