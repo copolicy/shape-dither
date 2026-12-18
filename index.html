@@ -34,9 +34,11 @@ small{color:var(--mut)}
 <label>Export width (px)</label>
 <input id="ex" type="number" min="100" max="12000" value="2400">
 <div class="row" style="margin-top:14px"><button id="png">Export PNG</button><button id="svg" class="ghost">Export SVG</button></div>
+<label>Dither mode</label>
+<select id="mode" style="width:100%;padding:7px;border:1px solid var(--line);border-radius:4px;font:inherit"><option value="binary">Shape or blank (classic dither)</option><option value="multi">Multi-level (denser)</option></select>
 <label style="text-transform:none;letter-spacing:0;font-size:13px;color:#111;margin-top:18px"><input id="min" type="checkbox" checked> Minimize edges touching</label>
 <div id="msg"></div>
-<p><small>Squares fill the darkest cells, large triangles mid-tones, small triangles light tones, white stays empty. Error-diffusion dither, then each triangle is rotated so filled edges touch their neighbours as little as possible (or randomly, with the toggle off).</small></p>
+<p><small>Each cell is blank or one shape: squares in dark tones, large triangles in mid-tones, small triangles in light tones. Error-diffusion dither decides which cells stay blank, then each triangle is rotated so filled edges touch their neighbours as little as possible (or randomly, with the toggle off).</small></p>
 </aside>
 <main><canvas id="out"></canvas></main>
 <script src="dither.js"></script>

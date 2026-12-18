@@ -38,10 +38,16 @@ function sample(){
   return {W,H,v};
 }
 function dither({W,H,v}){
+  // Binary error diffusion: each cell is either EMPTY or ONE shape. The shape is picked
+  // from the local tone (dark=square, mid=large tri, light=small tri) and the on/off choice
+  // carries the error forward, so blank cells appear in every tone, even dark ones.
   const e=Float32Array.from(v), s=new Uint8Array(W*H);
-  for(let y=0;y<H;y++){const ltr=y%2===0; // serpentine
-    for(let i=0;i<W;i++){const x=ltr?i:W-1-i, p=y*W+x, val=e[p];
-      let best=0,bd=1e9;for(let q=0;q<4;q++){const dd=Math.abs(val-LEVELS[q]);if(dd<bd){bd=dd;best=q}}
+  const multi=$('mode').value==='multi';
+  for(let y=0;y<H;y++){const ltr=y%2===0;
+    for(let i=0;i<W;i++){const x=ltr?i:W-1-i, p=y*W+x, val=e[p], d=v[p];
+      let best=0;
+      if(multi){let bd=1e9;for(let q=0;q<4;q++){const dd=Math.abs(val-LEVELS[q]);if(dd<bd){bd=dd;best=q}}}
+      else{const sh=d>=0.5?3:d>=0.2?2:1; best=val>LEVELS[sh]/2?sh:0;}
       s[p]=best; const err=val-LEVELS[best], dx=ltr?1:-1;
       const add=(xx,yy,w)=>{if(xx>=0&&xx<W&&yy<H)e[yy*W+xx]+=err*w};
       add(x+dx,y,7/16);add(x-dx,y+1,3/16);add(x,y+1,5/16);add(x+dx,y+1,1/16);
@@ -104,7 +110,7 @@ function exportSVG(){if(!grid)return;const px=+$('ex').value||2400,cell=px/grid.
   dl(new Blob([svg],{type:'image/svg+xml'}),'shape-dither.svg');}
 function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
 
-['w','c','b','min'].forEach(id=>$(id).addEventListener('input',run));
+['w','c','b','min','mode'].forEach(id=>$(id).addEventListener('input',run));
 $('load').onclick=()=>loadURL($('url').value.trim());
 $('url').addEventListener('keydown',e=>{if(e.key==='Enter')loadURL($('url').value.trim())});
 $('png').onclick=exportPNG;$('svg').onclick=exportSVG;
