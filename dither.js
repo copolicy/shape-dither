@@ -83,15 +83,15 @@ function polys(sh,oo){ // unit-cell polygons
 }
 function run(){
   if(!img)return;
-  $('wv').textContent=$('w').value;$('cv').textContent=$('c').value;$('bv').textContent=$('b').value;
+  [['wv','w'],['cv','c'],['bv','b']].forEach(([n,r])=>{if(document.activeElement!==$(n))$(n).value=$(r).value});
   const smp=sample(), s=dither(smp), o=orient(smp.W,smp.H,s,7);
   grid={W:smp.W,H:smp.H,s,o};
   const maxW=Math.min(1400,window.innerWidth-360), maxH=window.innerHeight-48;
-  const cell=Math.max(2,Math.floor(Math.min(maxW/smp.W,maxH/smp.H)));
+  const cell=Math.max(1,Math.min(maxW/smp.W,maxH/smp.H));
   draw(ctx,cvs,cell);
 }
 function draw(c,canvas,cell){
-  const {W,H,s,o}=grid; canvas.width=W*cell; canvas.height=H*cell;
+  const {W,H,s,o}=grid; canvas.width=Math.round(W*cell); canvas.height=Math.round(H*cell);
   c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height);c.fillStyle='#000';
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x,pl=polys(s[p],o[p]);if(!pl)continue;
     c.beginPath();pl.forEach(([u,v],i)=>{const X=(x+u)*cell,Y=(y+v)*cell;i?c.lineTo(X,Y):c.moveTo(X,Y)});c.closePath();c.fill();}
@@ -110,6 +110,11 @@ function exportSVG(){if(!grid)return;const px=+$('ex').value||2400,cell=px/grid.
   dl(new Blob([svg],{type:'image/svg+xml'}),'shape-dither.svg');}
 function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
 
+[['wv','w'],['cv','c'],['bv','b']].forEach(([n,r])=>{
+  const apply=()=>{let x=parseFloat($(n).value);if(isNaN(x))return;const mn=+$(r).min,mx=+$(r).max;x=Math.round(Math.min(mx,Math.max(mn,x)));$(r).value=x;run();};
+  $(n).addEventListener('change',()=>{apply();$(n).value=$(r).value});
+  $(n).addEventListener('keydown',e=>{if(e.key==='Enter'){apply();$(n).value=$(r).value;$(n).blur()}});
+});
 ['w','c','b','min','mode'].forEach(id=>$(id).addEventListener('input',run));
 $('load').onclick=()=>loadURL($('url').value.trim());
 $('url').addEventListener('keydown',e=>{if(e.key==='Enter')loadURL($('url').value.trim())});

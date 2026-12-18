@@ -13,7 +13,7 @@ input[type=range]{width:100%}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
 button{padding:8px 10px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:4px;font:inherit;cursor:pointer}
 button.ghost{background:#fff;color:var(--ink)}
-.val{font-variant-numeric:tabular-nums;color:var(--ink);float:right;text-transform:none}
+input.val{font-variant-numeric:tabular-nums;color:var(--ink);float:right;text-transform:none;width:58px;padding:1px 4px;margin-top:-4px;border:1px solid transparent;border-radius:3px;text-align:right;font:inherit;font-size:12px;background:transparent}input.val:hover{border-color:var(--line)}input.val:focus{border-color:var(--ink);outline:none;background:#fff}
 #msg{margin-top:10px;color:#b33;min-height:1em}
 canvas{background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.08);max-width:100%;max-height:100%;image-rendering:auto}
 .drop{border:1px dashed var(--line);border-radius:4px;padding:10px;text-align:center;color:var(--mut);cursor:pointer;margin-top:8px}
@@ -25,11 +25,11 @@ small{color:var(--mut)}
 <label>Image URL</label>
 <div class="row"><input id="url" type="text" placeholder="https://…/image.jpg"><button id="load" style="flex:0 0 auto">Load</button></div>
 <div class="drop" id="drop">or drop / click to upload a file<input id="file" type="file" accept="image/*" hidden></div>
-<label>Width (grid units) <span class="val" id="wv"></span></label>
-<input id="w" type="range" min="8" max="240" value="64">
-<label>Contrast <span class="val" id="cv"></span></label>
+<label>Width (grid units) <input class="val" id="wv" type="number" min="8" max="350" step="1"></label>
+<input id="w" type="range" min="8" max="350" value="64">
+<label>Contrast <input class="val" id="cv" type="number" min="-100" max="100" step="1"></label>
 <input id="c" type="range" min="-100" max="100" value="0">
-<label>Brightness <span class="val" id="bv"></span></label>
+<label>Brightness <input class="val" id="bv" type="number" min="-100" max="100" step="1"></label>
 <input id="b" type="range" min="-100" max="100" value="0">
 <label>Export width (px)</label>
 <input id="ex" type="number" min="100" max="12000" value="2400">
